@@ -32,12 +32,12 @@
   <!-- ===== Top Navigation Bar ===== -->
   <nav class="bg-white/90 backdrop-blur sticky top-0 z-50 shadow-sm border-b border-gray-100">
     <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-trawf-navy to-trawf-teal flex items-center justify-center shadow-md">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-trawf-navy to-trawf-teal flex items-center justify-center shadow-md group-hover:shadow-lg transition-all">
           <svg class="w-5 h-5 text-trawf-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25l9.5 17H2.5l9.5-17zM12 15.25v.01M12 10v3.5"/></svg>
         </div>
-        <span class="font-black text-trawf-navy">بوابة تراؤف لإدارة الإنجازات</span>
-      </div>
+        <span class="font-black text-trawf-navy group-hover:text-trawf-teal transition-colors">بوابة تراؤف لإدارة الإنجازات</span>
+      </a>
       <!-- Navigation Tabs -->
       <div class="flex items-center gap-2 bg-gray-100 rounded-2xl p-1.5">
         <a href="student_dashboard.html" class="topbar-active flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-300">
@@ -182,7 +182,7 @@
                 </td>
                 <td class="py-4 px-2 text-gray-500">مسابقة</td>
                 <td class="py-4 px-2"><span class="bg-trawf-teal/15 text-trawf-teal px-3 py-1.5 rounded-full text-xs font-bold">المركز الأول 🥇</span></td>
-                <td class="py-4 px-2"><a href="#" class="text-trawf-teal font-semibold hover:underline inline-flex items-center gap-1">معاينة <span class="text-xs">↺</span></a></td>
+                <td class="py-4 px-2"><button onclick="openPreview('هاكاثون الابتكار الرقمي','مسابقة','2026-03-15','شهادة تكريم رسمية بالفوز بالمركز الأول في هاكاثون الابتكار الرقمي.')" class="text-trawf-teal font-semibold hover:underline inline-flex items-center gap-1">معاينة <span class="text-xs">↺</span></button></td>
               </tr>
               <tr class="hover:bg-trawf-green/5 transition">
                 <td class="py-4 px-2 font-bold text-gray-800">
@@ -193,7 +193,7 @@
                 </td>
                 <td class="py-4 px-2 text-gray-500">برنامج تدريبي</td>
                 <td class="py-4 px-2"><span class="bg-trawf-green/15 text-trawf-green px-3 py-1.5 rounded-full text-xs font-bold">مكتمل / تم الحضور</span></td>
-                <td class="py-4 px-2"><a href="#" class="text-trawf-teal font-semibold hover:underline inline-flex items-center gap-1">معاينة <span class="text-xs">↺</span></a></td>
+                <td class="py-4 px-2"><button onclick="openPreview('دورة أساسيات الأمن السيبراني','برنامج تدريبي','2026-01-10','إثبات حضور موقّع لاستكمال دورة أساسيات الأمن السيبراني.')" class="text-trawf-teal font-semibold hover:underline inline-flex items-center gap-1">معاينة <span class="text-xs">↺</span></button></td>
               </tr>
               <tr class="hover:bg-trawf-green/5 transition">
                 <td class="py-4 px-2 font-bold text-gray-800">
@@ -204,7 +204,7 @@
                 </td>
                 <td class="py-4 px-2 text-gray-500">برنامج تدريبي</td>
                 <td class="py-4 px-2"><span class="bg-gray-100 text-trawf-navy px-3 py-1.5 rounded-full text-xs font-bold">قيد المراجعة</span></td>
-                <td class="py-4 px-2"><a href="#" class="text-trawf-teal font-semibold hover:underline inline-flex items-center gap-1">معاينة <span class="text-xs">↺</span></a></td>
+                <td class="py-4 px-2"><button onclick="openPreview('معسكر الذكاء الاصطناعي','برنامج تدريبي','2026-05-20','شهادة إتمام المشاركة في معسكر الذكاء الاصطناعي المتقدم.')" class="text-trawf-teal font-semibold hover:underline inline-flex items-center gap-1">معاينة <span class="text-xs">↺</span></button></td>
               </tr>
             </tbody>
           </table>
@@ -223,5 +223,60 @@
 
     </div>
   </div>
+
+  <!-- ===== Preview Modal ===== -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closePreview()"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-up">
+      <div class="bg-gradient-to-l from-trawf-navy to-trawf-teal p-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-white/20 text-white flex items-center justify-center text-xl">📄</span>
+          <div>
+            <h3 class="text-lg font-black text-white" id="pvTitle">عنوان المرفق</h3>
+            <p class="text-xs text-white/70">معاينة المرفق</p>
+          </div>
+        </div>
+        <button onclick="closePreview()" class="w-9 h-9 rounded-full bg-white/20 text-white hover:bg-white/30 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-gray-50 rounded-2xl p-5 flex flex-col items-center justify-center border-2 border-dashed border-gray-200" style="height:160px">
+          <svg class="w-14 h-14 text-trawf-teal mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6a2 2 0 011.4.6l3.4 3.4a2 2 0 01.6 1.4V19a2 2 0 01-2 2z"/></svg>
+          <p class="text-sm font-bold text-gray-600">عرض الملف المعاينة</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="bg-trawf-teal/10 rounded-xl p-3">
+            <p class="text-xs text-gray-400">النوع</p>
+            <p class="font-bold text-trawf-navy" id="pvType">—</p>
+          </div>
+          <div class="bg-trawf-green/10 rounded-xl p-3">
+            <p class="text-xs text-gray-400">التاريخ</p>
+            <p class="font-bold text-trawf-navy" id="pvDate">—</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-100 p-3">
+          <p class="text-sm text-gray-600 leading-relaxed" id="pvDesc">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openPreview(title, type, date, desc) {
+      document.getElementById('pvTitle').textContent = title;
+      document.getElementById('pvType').textContent = type;
+      document.getElementById('pvDate').textContent = date;
+      document.getElementById('pvDesc').textContent = desc;
+      var m = document.getElementById('previewModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closePreview() {
+      var m = document.getElementById('previewModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+  </script>
 </body>
 </html>
