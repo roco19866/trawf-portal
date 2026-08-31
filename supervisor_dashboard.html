@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Segoe UI"', 'Tahoma', 'sans-serif'] },
+          colors: {
+            trawf: { green: '#8AC63F', greenh: '#79b235', teal: '#00A896', navy: '#3A4151', bgcolor: '#EAEAEA' }
+          },
+          keyframes: {
+            'fade-up': { '0%': { opacity: '0', transform: 'translateY(12px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            'pulse-soft': { '0%,100%': { opacity: '1' }, '50%': { opacity: '.6' } }
+          },
+          animation: { 'fade-up': 'fade-up .6s ease both', 'pulse-soft': 'pulse-soft 2s ease-in-out infinite' }
+        }
+      }
+    }
+  </script>
+  <title>بوابة الإشراف والمتابعة</title>
+  <style>
+    body { background: linear-gradient(160deg, #fafcf7 0%, #eef4e6 100%); }
+    .topbar-active { background: linear-gradient(to left, #3A4151, #4c5568); color: #fff; box-shadow: 0 6px 18px rgb(58 65 81 / .35); }
+  </style>
+</head>
+<body class="text-gray-800 font-sans min-h-screen">
+
+  <!-- ===== Top Navigation Bar ===== -->
+  <nav class="bg-white/90 backdrop-blur sticky top-0 z-50 shadow-sm border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-trawf-navy to-trawf-teal flex items-center justify-center shadow-md">
+          <svg class="w-5 h-5 text-trawf-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.25l9.5 17H2.5l9.5-17zM12 15.25v.01M12 10v3.5"/></svg>
+        </div>
+        <span class="font-black text-trawf-navy">بوابة تراؤف لإدارة الإنجازات</span>
+      </div>
+      <!-- Navigation Tabs -->
+      <div class="flex items-center gap-2 bg-gray-100 rounded-2xl p-1.5">
+        <a href="student_dashboard.html" class="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-gray-500 hover:text-trawf-teal transition-all duration-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11a5 5 0 10-8 0m8-1a4 4 0 01-3 1m3-6V4m-3 6.5V4M8 17c0-2 2-3 4-3s4 1 4 3v1H8v-1z"/></svg>
+          الطالبة
+        </a>
+        <a href="supervisor_dashboard.html" class="topbar-active flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 7a2 2 0 11-4 0 2 2 0 014 0zm-1 4h-1a4 4 0 00-4 4v2h12v-2a4 4 0 00-4-4zM7 18v2m10-2v2m-5-2v2"/></svg>
+          المشرف
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto p-6 space-y-6">
+
+    <!-- ===== Header / Search ===== -->
+    <header class="bg-white/80 backdrop-blur rounded-3xl p-6 shadow-lg shadow-trawf-teal/20 border border-white space-y-5 animate-fade-up">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-trawf-navy to-trawf-teal flex items-center justify-center shadow-lg">
+            <svg class="w-6 h-6 text-trawf-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7.5l-8-4-8 4m16 0l-8 4m8-4v9l-8 4m0-9L4 7.5m16 9l-8 4m8-4v-9M4 16.5l8 4m-8-4v-9"/></svg>
+          </div>
+          <div>
+            <h1 class="text-xl font-black text-trawf-navy">بوابة الإشراف والمتابعة</h1>
+            <p class="text-xs text-gray-500">التدقيق والاعتماد على سجلات الطالبات</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 bg-gray-50 rounded-full px-3 py-1.5 text-xs font-semibold text-gray-600">
+          <span class="w-2 h-2 rounded-full bg-trawf-green animate-pulse-soft"></span>
+          المشرف: د. خالد العمر
+        </div>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative">
+        <svg class="w-5 h-5 absolute top-1/2 -translate-y-1/2 right-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+        <input type="text" placeholder="ابحث باسم الطالبة أو الرقم الأكاديمي..." class="w-full border-2 border-gray-100 bg-gray-50 rounded-2xl p-3.5 text-sm pr-12 focus:ring-2 focus:ring-trawf-teal focus:border-trawf-teal/40 outline-none transition">
+      </div>
+    </header>
+
+    <!-- ===== KPI Strip ===== -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 animate-fade-up" style="animation-delay:.05s">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-white flex items-center gap-3 hover:-translate-y-0.5 transition">
+        <span class="w-10 h-10 rounded-xl bg-trawf-green/15 text-trawf-green flex items-center justify-center text-lg">👩‍🎓</span>
+        <div><p class="text-xs text-gray-400">طالبة تحت المراجعة</p><p class="text-xl font-black text-trawf-navy">2</p></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-white flex items-center gap-3 hover:-translate-y-0.5 transition">
+        <span class="w-10 h-10 rounded-xl bg-trawf-teal/15 text-trawf-teal flex items-center justify-center text-lg">⏳</span>
+        <div><p class="text-xs text-gray-400">مرفقات معلّقة</p><p class="text-xl font-black text-trawf-teal">7</p></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-white flex items-center gap-3 hover:-translate-y-0.5 transition">
+        <span class="w-10 h-10 rounded-xl bg-trawf-green/15 text-trawf-green flex items-center justify-center text-lg">✔️</span>
+        <div><p class="text-xs text-gray-400">تم اعتمادها</p><p class="text-xl font-black text-trawf-green">34</p></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-white flex items-center gap-3 hover:-translate-y-0.5 transition">
+        <span class="w-10 h-10 rounded-xl bg-trawf-teal/15 text-trawf-teal flex items-center justify-center text-lg">📦</span>
+        <div><p class="text-xs text-gray-400">أرشفة السنة</p><p class="text-xl font-black text-trawf-teal">41</p></div>
+      </div>
+    </div>
+
+    <!-- ===== Student Detail Card ===== -->
+    <div class="bg-white/80 backdrop-blur rounded-3xl p-7 shadow-lg shadow-trawf-teal/20 border border-white animate-fade-up" style="animation-delay:.1s">
+      <!-- Student Header -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-gray-100 pb-5 mb-5 gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-trawf-navy to-trawf-teal flex items-center justify-center text-xl font-black text-white shadow-lg shadow-teal-400/40">س</div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-xl font-black text-trawf-navy">سارة أحمد السعيد</h2>
+              <span class="bg-trawf-green/15 text-trawf-green px-2.5 py-1 rounded-full text-xs font-bold">معتمدة</span>
+            </div>
+            <p class="text-sm text-gray-500 mt-1">تخصص علوم الحاسب - المستوى الثامن | الرقم: 441001234</p>
+          </div>
+        </div>
+        <button class="group bg-gradient-to-l from-trawf-navy to-trawf-teal text-white px-6 py-3 rounded-2xl font-bold shadow-lg shadow-teal-400/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 inline-flex items-center gap-2 text-sm">
+          <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2m-4-4l-4-4m0 0l-4 4m4-4v12"/></svg>
+          تحميل أرشيف المرفقات (ZIP)
+        </button>
+      </div>
+
+      <!-- Progress overview -->
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="bg-trawf-teal/10 rounded-2xl p-3 text-center">
+          <p class="text-2xl font-black text-trawf-teal">92%</p>
+          <p class="text-xs text-gray-400 font-medium mt-1">اكتمال الملف الإنجازي</p>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-3 text-center">
+          <p class="text-2xl font-black text-trawf-navy">18</p>
+          <p class="text-xs text-gray-400 font-medium mt-1">إجمالي السجلات</p>
+        </div>
+        <div class="bg-gray-50 rounded-2xl p-3 text-center">
+          <p class="text-2xl font-black text-trawf-teal">2</p>
+          <p class="text-xs text-gray-400 font-medium mt-1">بانتظار المراجعة</p>
+        </div>
+      </div>
+
+      <!-- Records -->
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-md font-black text-trawf-navy flex items-center gap-2">
+          <span class="w-1.5 h-5 bg-gradient-to-b from-trawf-green to-trawf-teal rounded-full inline-block"></span>
+          سجل الإنجازات والمرفقات المتاحة
+        </h3>
+        <button class="text-xs text-trawf-teal font-bold hover:underline">عرض الكل</button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Record Item 1 -->
+        <div class="group border-2 border-gray-50 hover:border-trawf-teal/40 bg-gray-50/50 hover:bg-white rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 transition-all duration-300 animate-fade-up">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-trawf-green/15 text-trawf-teal flex items-center justify-center text-lg">🏆</span>
+            <div>
+              <p class="font-bold text-sm text-gray-800">شهادة المركز الأول - هاكاثون الابتكار</p>
+              <p class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">📅 2026-03-15 <span class="text-gray-300">|</span> النوع: جائزة</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openPreview('شهادة المركز الأول - هاكاثون الابتكار','جائزة','2026-03-15','شهادة تكريم رسمية تحمل ختم الجهة المنظمة للمسابقة.')" class="preview-btn text-xs bg-trawf-teal text-white px-3 py-2 rounded-xl font-semibold hover:bg-trawf-navy transition inline-flex items-center gap-1">👁️ معاينة</button>
+            <button class="text-xs bg-trawf-navy text-white px-3 py-2 rounded-xl font-semibold hover:bg-gray-800 transition inline-flex items-center gap-1">⬇️ تحميل</button>
+            <button class="text-xs bg-trawf-green text-white px-3 py-2 rounded-xl font-bold hover:bg-trawf-greenh transition">اعتماد</button>
+          </div>
+        </div>
+
+        <!-- Record Item 2 -->
+        <div class="group border-2 border-gray-50 hover:border-trawf-teal/40 bg-gray-50/50 hover:bg-white rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 transition-all duration-300 animate-fade-up" style="animation-delay:.05s">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-trawf-teal/15 text-trawf-teal flex items-center justify-center text-lg">🛡️</span>
+            <div>
+              <p class="font-bold text-sm text-gray-800">إثبات حضور - دورة الأمن السيبراني</p>
+              <p class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">📅 2026-01-10 <span class="text-gray-300">|</span> النوع: برنامج</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openPreview('إثبات حضور - دورة الأمن السيبراني','برنامج تدريبي','2026-01-10','خطاب إثبات حضور موقّع من مدرب الدورة.')" class="preview-btn text-xs bg-trawf-teal text-white px-3 py-2 rounded-xl font-semibold hover:bg-trawf-navy transition inline-flex items-center gap-1">👁️ معاينة</button>
+            <button class="text-xs bg-trawf-navy text-white px-3 py-2 rounded-xl font-semibold hover:bg-gray-800 transition inline-flex items-center gap-1">⬇️ تحميل</button>
+            <button class="text-xs bg-trawf-green text-white px-3 py-2 rounded-xl font-bold hover:bg-trawf-greenh transition">اعتماد</button>
+          </div>
+        </div>
+
+        <!-- Record Item 3 -->
+        <div class="group border-2 border-gray-50 hover:border-trawf-teal/40 bg-gray-50/50 hover:bg-white rounded-2xl p-4 flex flex-col md:flex-row justify-between items-start md:items-center gap-3 transition-all duration-300 animate-fade-up" style="animation-delay:.1s">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-trawf-green/10 text-trawf-teal flex items-center justify-center text-lg">🤖</span>
+            <div>
+              <p class="font-bold text-sm text-gray-800">معسكر الذكاء الاصطناعي - تقرير</p>
+              <p class="text-xs text-gray-500 mt-0.5 flex items-center gap-1">📅 2026-06-01 <span class="text-gray-300">|</span> النوع: تقرير</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openPreview('معسكر الذكاء الاصطناعي - تقرير','تقرير','2026-06-01','تقرير شامل عن تجربة المشاركة ومخرجات المعسكر.')" class="preview-btn text-xs bg-trawf-teal text-white px-3 py-2 rounded-xl font-semibold hover:bg-trawf-navy transition inline-flex items-center gap-1">👁️ معاينة</button>
+            <button class="text-xs bg-trawf-navy text-white px-3 py-2 rounded-xl font-semibold hover:bg-gray-800 transition inline-flex items-center gap-1">⬇️ تحميل</button>
+            <button class="text-xs bg-white text-gray-500 border border-gray-200 px-3 py-2 rounded-xl font-bold hover:bg-gray-50 transition">مرفوض</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer note -->
+      <div class="mt-6 p-4 bg-gradient-to-l from-trawf-green/10 to-trawf-teal/10 rounded-2xl flex items-center gap-3 border border-trawf-teal/20">
+        <span class="text-trawf-teal text-xl">💡</span>
+        <p class="text-xs text-gray-600 leading-relaxed">يمكنك اعتماد المرفقات الموثّقة أو طلب إعادة الرفع، وستُنقل تلقائياً إلى سجل الطالبة النهائي بعد اعتمادها.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== Preview Modal ===== -->
+  <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="closePreview()"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden animate-fade-up">
+      <div class="bg-gradient-to-l from-trawf-navy to-trawf-teal p-6 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-white/20 text-white flex items-center justify-center text-xl">📄</span>
+          <div>
+            <h3 class="text-lg font-black text-white" id="pvTitle">عنوان المرفق</h3>
+            <p class="text-xs text-white/70">معاينة المرفق</p>
+          </div>
+        </div>
+        <button onclick="closePreview()" class="w-9 h-9 rounded-full bg-white/20 text-white hover:bg-white/30 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-gray-50 rounded-2xl p-5 flex flex-col items-center justify-center border-2 border-dashed border-gray-200" style="height:180px">
+          <svg class="w-14 h-14 text-trawf-teal mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.6a2 2 0 011.4.6l3.4 3.4a2 2 0 01.6 1.4V19a2 2 0 01-2 2z"/></svg>
+          <p class="text-sm font-bold text-gray-600">عرض الملف المعاينة</p>
+          <p class="text-xs text-gray-400 mt-1">PDF / صورة</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-sm">
+          <div class="bg-trawf-teal/10 rounded-xl p-3">
+            <p class="text-xs text-gray-400">النوع</p>
+            <p class="font-bold text-trawf-navy" id="pvType">—</p>
+          </div>
+          <div class="bg-trawf-green/10 rounded-xl p-3">
+            <p class="text-xs text-gray-400">التاريخ</p>
+            <p class="font-bold text-trawf-navy" id="pvDate">—</p>
+          </div>
+        </div>
+        <div class="rounded-xl border border-gray-100 p-3">
+          <p class="text-sm text-gray-600 leading-relaxed" id="pvDesc">—</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openPreview(title, type, date, desc) {
+      document.getElementById('pvTitle').textContent = title;
+      document.getElementById('pvType').textContent = type;
+      document.getElementById('pvDate').textContent = date;
+      document.getElementById('pvDesc').textContent = desc;
+      var m = document.getElementById('previewModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closePreview() {
+      var m = document.getElementById('previewModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>

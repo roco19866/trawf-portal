@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الملف الإنجازي الرقمي</title>
+<style>
+  :root {
+    --primary: #1a5f8a;
+    --primary-dark: #12445f;
+    --accent: #f0a500;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --text: #2b3a47;
+    --muted: #6b7b88;
+    --border: #dfe7ee;
+    --success: #2e9e5b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Tahoma', 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--accent);
+  }
+  header .avatar {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; color: #fff;
+    border: 4px solid #fff;
+  }
+  header h1 { font-size: 28px; margin-bottom: 6px; }
+  header .subtitle { font-size: 16px; opacity: .9; }
+  header .meta { margin-top: 18px; font-size: 14px; opacity: .85; }
+  header .meta span { margin: 0 10px; }
+
+  /* ===== Layout ===== */
+  .container { max-width: 960px; margin: 30px auto; padding: 0 16px; }
+  .toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); padding: 14px 20px; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06); margin-bottom: 24px;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .toolbar .title { font-weight: 700; font-size: 18px; }
+  .btn {
+    border: none; padding: 10px 18px; border-radius: 8px;
+    cursor: pointer; font-family: inherit; font-size: 14px;
+    transition: all .2s; font-weight: 600;
+  }
+  .btn-print { background: var(--primary); color: #fff; }
+  .btn-print:hover { background: var(--primary-dark); }
+  .btn-edit { background: var(--card); color: var(--primary); border: 1px solid var(--border); }
+  .btn-edit:hover { background: var(--bg); }
+
+  /* ===== Sections ===== */
+  .section {
+    background: var(--card); border-radius: 12px; padding: 24px;
+    margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .section h2 {
+    font-size: 20px; color: var(--primary);
+    border-right: 4px solid var(--accent); padding-right: 12px;
+    margin-bottom: 18px;
+  }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 14px; }
+  .field label { font-weight: 600; font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  .field .val { font-size: 16px; }
+  .val.placeholder { color: #b3bfc9; font-style: italic; }
+
+  /* Cards */
+  .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+  .card h3 { color: var(--primary-dark); font-size: 16px; margin-bottom: 6px; }
+  .card .date { font-size: 13px; color: var(--muted); }
+  .card p { font-size: 14px; margin-top: 6px; }
+  .tag { display: inline-block; background: #e7f2f9; color: var(--primary); padding: 3px 10px; border-radius: 20px; font-size: 12px; margin: 0 4px 4px 0; }
+
+  /* Skills bar */
+  .skill { margin-bottom: 12px; }
+  .skill .h { display: flex; justify-content: space-between; font-size: 14px; }
+  .bar { height: 8px; background: var(--border); border-radius: 20px; overflow: hidden; margin-top: 4px; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 20px; }
+
+  /* Form inputs */
+  input, textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-family: inherit; font-size: 14px;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  .hidden { display: none; }
+  .btn-add { background: var(--success); color: #fff; margin-top: 8px; }
+  .btn-del { background: #d9534f; color: #fff; padding: 6px 12px; font-size: 13px; margin-top: 8px; }
+  .item-edit { border-top: 1px dashed var(--border); margin-top: 12px; padding-top: 12px; }
+
+  /* Print */
+  @media print {
+    body { background: #fff; }
+    .toolbar, .edit-mode, .btn-edit, .btn-del, .btn-add { display: none !important; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section { box-shadow: none; border: 1px solid var(--border); break-inside: avoid; }
+    .container { margin: 0; }
+    .bar .fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="avatar" id="avatarPreview">👤</div>
+  <h1 id="headerName">الاسم الكامل</h1>
+  <div class="subtitle" id="headerJob">المسمى الوظيفي</div>
+  <div class="meta">
+    <span id="metaEmail">📧 البريد الإلكتروني</span>
+    <span id="metaPhone">📱 رقم الهاتف</span>
+    <span id="metaLocation">📍 الموقع</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="toolbar">
+    <div class="title">الملف الإنجازي الرقمي</div>
+    <div>
+      <button class="btn btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn btn-edit" onclick="toggleEdit()" id="editToggle">✏️ وضع التحرير</button>
+    </div>
+  </div>
+
+  <!-- ===== About ===== -->
+  <section class="section">
+    <h2>نبذة تعريفية</h2>
+    <div class="val" id="aboutView">أضِف نبذة عنك، خبراتك، وأهدافك من خلال زر "وضع التحرير".</div>
+    <div class="edit-mode hidden" id="aboutEdit">
+      <textarea id="aboutInput"></textarea>
+    </div>
+  </section>
+
+  <!-- ===== Work Experience ===== -->
+  <section class="section">
+    <h2>الخبرات العملية</h2>
+    <div id="expList"></div>
+    <div class="edit-mode hidden">
+      <button class="btn btn-add" onclick="addExp()">+ إضافة خبرة</button>
+    </div>
+  </section>
+
+  <!-- ===== Education ===== -->
+  <section class="section">
+    <h2>المؤهلات العلمية</h2>
+    <div id="eduList"></div>
+    <div class="edit-mode hidden">
+      <button class="btn btn-add" onclick="addEdu()">+ إضافة مؤهل</button>
+    </div>
+  </section>
+
+  <!-- ===== Projects / Achievements ===== -->
+  <section class="section">
+    <h2>المشاريع والإنجازات</h2>
+    <div id="projList"></div>
+    <div class="edit-mode hidden">
+      <button class="btn btn-add" onclick="addProj()">+ إضافة مشروع</button>
+    </div>
+  </section>
+
+  <!-- ===== Certificates ===== -->
+  <section class="section">
+    <h2>الشهادات والشواهد</h2>
+    <div id="certList"></div>
+    <div class="edit-mode hidden">
+      <button class="btn btn-add" onclick="addCert()">+ إضافة شهادة</button>
+    </div>
+  </section>
+
+  <!-- ===== Skills ===== -->
+  <section class="section">
+    <h2>المهارات</h2>
+    <div id="skillsList"></div>
+    <div class="edit-mode hidden">
+      <button class="btn btn-add" onclick="addSkill()">+ إضافة مهارة</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+// ===== State =====
+let data = {
+  name: 'الاسم الكامل',
+  job: 'المسمى الوظيفي',
+  email: 'example@email.com',
+  phone: '05xxxxxxxx',
+  location: 'المدينة، البلد',
+  avatar: '👤',
+  about: '',
+  experience: [],
+  education: [],
+  projects: [],
+  certificates: [],
+  skills: []
+};
+let editMode = false;
+
+// ===== Persistence =====
+function save() { localStorage.setItem('ingaziData', JSON.stringify(data)); }
+function load() {
+  const raw = localStorage.getItem('ingaziData');
+  if (raw) { try { data = Object.assign(data, JSON.parse(raw)); } catch(e){} }
+}
+
+// ===== Render =====
+function renderHeader() {
+  document.getElementById('headerName').textContent = data.name || 'الاسم الكامل';
+  document.getElementById('headerJob').textContent = data.job || 'المسمى الوظيفي';
+  document.getElementById('metaEmail').textContent = '📧 ' + (data.email || '');
+  document.getElementById('metaPhone').textContent = '📱 ' + (data.phone || '');
+  document.getElementById('metaLocation').textContent = '📍 ' + (data.location || '');
+  document.getElementById('avatarPreview').textContent = data.avatar || '👤';
+}
+
+function renderAbout() {
+  document.getElementById('aboutView').textContent = data.about || 'أضِف نبذة عنك، خبراتك، وأهدافك من خلال زر "وضع التحرير".';
+  document.getElementById('aboutInput').value = data.about || '';
+}
+
+function renderLists() {
+  renderExp(); renderEdu(); renderProj(); renderCert(); renderSkill();
+}
+
+// Experience
+function expCard(e, i) {
+  const editBlock = editMode ? `
+    <div class="item-edit">
+      <div class="grid2">
+        <div class="field"><label>المنصب</label><input value="${e.role}" oninput="data.experience[${i}].role=this.value;save();renameHeaders();"></div>
+        <div class="field"><label>الجهة</label><input value="${e.org}" oninput="data.experience[${i}].org=this.value;save();renameHeaders();"></div>
+        <div class="field"><label>من</label><input value="${e.from}" oninput="data.experience[${i}].from=this.value;save();"></div>
+        <div class="field"><label>إلى</label><input value="${e.to}" oninput="data.experience[${i}].to=this.value;save();"></div>
+      </div>
+      <div class="field"><label>الوصف</label><textarea oninput="data.experience[${i}].desc=this.value;save();">${e.desc}</textarea></div>
+      <button class="btn btn-del" onclick="data.experience.splice(${i},1);save();renderLists();">حذف</button>
+    </div>` : '';
+  return `<div class="card">
+    <h3>${e.role || 'المنصب'} — ${e.org || ''}</h3>
+    <div class="date">📍 ${e.from || ''} → ${e.to || ''}</div>
+    <p>${e.desc || ''}</p>
+    ${editBlock}
+  </div>`;
+}
+function renderExp() {
+  document.getElementById('expList').innerHTML = data.experience.map(expCard).join('');
+}
+function addExp() {
+  data.experience.push({ role:'المنصب', org:'الجهة', from:'', to:'', desc:'وصف مختصر للإنجازات' });
+  save(); renderLists();
+}
+
+// Education
+function eduCard(e, i) {
+  const editBlock = editMode ? `
+    <div class="item-edit">
+      <div class="grid2">
+        <div class="field"><label>الدرجة العلمية</label><input value="${e.degree}" oninput="data.education[${i}].degree=this.value;save();renameHeaders();"></div>
+        <div class="field"><label>الجهة</label><input value="${e.org}" oninput="data.education[${i}].org=this.value;save();"></div>
+        <div class="field"><label>التخصص</label><input value="${e.major}" oninput="data.education[${i}].major=this.value;save();"></div>
+        <div class="field"><label>السنة</label><input value="${e.year}" oninput="data.education[${i}].year=this.value;save();"></div>
+      </div>
+      <button class="btn btn-del" onclick="data.education.splice(${i},1);save();renderLists();">حذف</button>
+    </div>` : '';
+  return `<div class="card">
+    <h3>${e.degree || 'الدرجة العلمية'} — ${e.major || ''}</h3>
+    <div class="date">🏛️ ${e.org || ''} • ${e.year || ''}</div>
+    ${editBlock}
+  </div>`;
+}
+function renderEdu() {
+  document.getElementById('eduList').innerHTML = data.education.map(eduCard).join('');
+}
+function addEdu() {
+  data.education.push({ degree:'الدرجة العلمية', major:'التخصص', org:'الجهة', year:'' });
+  save(); renderLists();
+}
+
+// Projects
+function projCard(p, i) {
+  const editBlock = editMode ? `
+    <div class="item-edit">
+      <div class="grid2">
+        <div class="field"><label>اسم المشروع</label><input value="${p.title}" oninput="data.projects[${i}].title=this.value;save();renameHeaders();"></div>
+        <div class="field"><label>السنة</label><input value="${p.year}" oninput="data.projects[${i}].year=this.value;save();"></div>
+      </div>
+      <div class="field"><label>الوصف</label><textarea oninput="data.projects[${i}].desc=this.value;save();">${p.desc}</textarea></div>
+      <button class="btn btn-del" onclick="data.projects.splice(${i},1);save();renderLists();">حذف</button>
+    </div>` : '';
+  return `<div class="card">
+    <h3>${p.title || 'عنوان المشروع'}</h3>
+    <div class="date">📅 ${p.year || ''}</div>
+    <p>${p.desc || ''}</p>
+    ${editBlock}
+  </div>`;
+}
+function renderProj() {
+  document.getElementById('projList').innerHTML = data.projects.map(projCard).join('');
+}
+function addProj() {
+  data.projects.push({ title:'عنوان المشروع', year:'', desc:'وصف المشروع والإنجاز' });
+  save(); renderLists();
+}
+
+// Certificates
+function certCard(c, i) {
+  const editBlock = editMode ? `
+    <div class="item-edit">
+      <div class="grid2">
+        <div class="field"><label>اسم الشهادة</label><input value="${c.title}" oninput="data.certificates[${i}].title=this.value;save();renameHeaders();"></div>
+        <div class="field"><label>الجهة المانحة</label><input value="${c.org}" oninput="data.certificates[${i}].org=this.value;save();"></div>
+        <div class="field"><label>السنة</label><input value="${c.year}" oninput="data.certificates[${i}].year=this.value;save();"></div>
+      </div>
+      <button class="btn btn-del" onclick="data.certificates.splice(${i},1);save();renderLists();">حذف</button>
+    </div>` : '';
+  return `<div class="card">
+    <h3>${c.title || 'اسم الشهادة'}</h3>
+    <div class="date">🏅 ${c.org || ''} • ${c.year || ''}</div>
+    ${editBlock}
+  </div>`;
+}
+function renderCert() {
+  document.getElementById('certList').innerHTML = data.certificates.map(certCard).join('');
+}
+function addCert() {
+  data.certificates.push({ title:'اسم الشهادة', org:'الجهة المانحة', year:'' });
+  save(); renderLists();
+}
+
+// Skills
+function skillCard(s, i) {
+  const editBlock = editMode ? `
+    <div class="item-edit">
+      <div class="grid2">
+        <div class="field"><label>اسم المهارة</label><input value="${s.name}" oninput="data.skills[${i}].name=this.value;save();renameHeaders();"></div>
+        <div class="field"><label>المستوى (1-100)</label><input type="number" min="0" max="100" value="${s.level}" oninput="data.skills[${i}].level=this.value;save();renderSkill();"></div>
+      </div>
+      <button class="btn btn-del" onclick="data.skills.splice(${i},1);save();renderLists();">حذف</button>
+    </div>` : '';
+  const lvl = Math.max(0, Math.min(100, Number(s.level)||0));
+  return `<div class="card">
+    <div class="skill">
+      <div class="h"><span>${s.name||'مهارة'}</span><span>${lvl}%</span></div>
+      <div class="bar"><div class="fill" style="width:${lvl}%"></div></div>
+    </div>
+    ${editBlock}
+  </div>`;
+}
+function renderSkill() {
+  document.getElementById('skillsList').innerHTML = data.skills.map(skillCard).join('');
+}
+function addSkill() {
+  data.skills.push({ name:'مهارة جديدة', level:70 });
+  save(); renderLists();
+}
+
+// ===== Edit about input live binding =====
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('aboutInput').addEventListener('input', function(){
+    data.about = this.value; save(); renderAbout();
+  });
+});
+
+// ===== Toggle edit =====
+function toggleEdit() {
+  editMode = !editMode;
+  document.getElementById('editToggle').textContent = editMode ? '🔒 إنهاء التحرير' : '✏️ وضع التحرير';
+  document.querySelectorAll('.edit-mode').forEach(el => {
+    el.classList.toggle('hidden', !editMode);
+  });
+  renderLists();
+}
+
+// ===== Rename dynamic section headers (optional enhancement) =====
+function renameHeaders() { /* kept for extending auto-titles */ }
+
+// ===== Init =====
+load();
+renderHeader();
+renderAbout();
+renderLists();
+</script>
+</body>
+</html>
